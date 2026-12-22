@@ -37,8 +37,9 @@ routerListas.patch("/:id/toggle-activo", checkPermission("listas", "update"), to
 routerListas.delete("/:id", checkPermission("listas", "delete"), deleteLista);
 
 // Endpoints para captura y consulta de respuestas en campo
-routerListas.post("/:id/responder", checkPermission("listas", "write"), responderLista);
-routerListas.post("/:id/respuestas", checkPermission("listas", "write"), responderLista);
+// Responder una lista solo requiere poder verla; "write" queda para gestionar plantillas
+routerListas.post("/:id/responder", checkPermission("listas", "read"), responderLista);
+routerListas.post("/:id/respuestas", checkPermission("listas", "read"), responderLista);
 routerListas.get("/:id/respuestas", checkPermission("listas", "read"), getRespuestasByLista);
 
 export default routerListas;
